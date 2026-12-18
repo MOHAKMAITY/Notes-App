@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Handlee&family=Homemade+Apple&family=Mr+Bedfort&family=Permanent+Marker&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Homemade+Apple&display=swap');
 
 * {
   margin: 0;
@@ -77,6 +78,7 @@ h1 {
 main {
   display: flex;
   justify-content: space-between;
+  min-height: 70vh;
 }
 
 .notes {
@@ -316,7 +318,26 @@ main {
   width: 6vh;
   filter: invert(50%);
 }
+footer{
+  font-size: 3vw;
+  font-family: "Homemade Apple", cursive;
+  font-weight: 400;
+  font-style: normal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 100px;
+  color: grey;
+}
+footer img{
+  height: max(3vw,20px);
+}
 
+@media screen and (min-width: 550px) {
+  footer {
+    font-size: 15px;
+  }
+}
 @media screen and (min-width: 950px) {
   .showCreateNewNote {
     display: none;
