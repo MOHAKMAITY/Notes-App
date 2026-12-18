@@ -5,11 +5,19 @@
   padding: 0;
   box-sizing: border-box;
 }
+html {
+  min-height: 100%;
+}
 body {
+  min-height: 100vh;
+  min-height: 100dvh;
   padding: 1vw;
   color: salmon;
-  background: url("bg.avif");
+  background-image: url("bg.avif");
+  background-repeat: no-repeat;
+  background-position: center center;
   background-size: cover;
+  background-attachment: fixed;
 }
 h1 {
   font-size: 60px;
