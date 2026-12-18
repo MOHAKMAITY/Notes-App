@@ -109,15 +109,34 @@ add1.addEventListener("click", ()=>{
 
 notes.addEventListener("click", (event)=>{
     if(event.target.className === "editImg"){
-        let toEdit = event.target.parentElement.parentElement.parentElement.children[0];
-        noteTitle.value = toEdit.children[0].textContent;
-        noteContent.value = toEdit.children[1].textContent;
-        delete allNotes[toEdit.children[0].textContent];
-        localStorage.setItem("NOTES", JSON.stringify(allNotes));
-        document.querySelector(".notes").innerHTML = "";
-        createNotes();
+        if(window.getComputedStyle(document.querySelector(".createNewNote")).display == "none"){
+            let toEdit = event.target.parentElement.parentElement.parentElement.children[0];
+            noteTitle1.value = toEdit.children[0].textContent;
+            noteContent1.value = toEdit.children[1].textContent;
+            create.style.display = "flex";
+            create.style.alignItems = "center";
+            showCreate.style.display = "none";
+            document.querySelector("body").style.overflow = "hidden";
+            delete allNotes[toEdit.children[0].textContent];
+            localStorage.setItem("NOTES", JSON.stringify(allNotes));
+            document.querySelector(".notes").innerHTML = "";
+            createNotes();
+        }
+        else{
+            let toEdit = event.target.parentElement.parentElement.parentElement.children[0];
+            noteTitle.value = toEdit.children[0].textContent;
+            noteContent.value = toEdit.children[1].textContent;
+            delete allNotes[toEdit.children[0].textContent];
+            localStorage.setItem("NOTES", JSON.stringify(allNotes));
+            document.querySelector(".notes").innerHTML = "";
+            createNotes();
+        }
     }
 })
+
+
+
+
 
 
 
