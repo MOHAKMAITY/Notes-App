@@ -218,12 +218,15 @@ main {
   display: block;
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100dvw;
+  height: 100dvh;
+  /* min-height: 100vh;
+  min-height: 100dvh; */
   background-image: url("bg.avif");
-  background-size: cover;
-  background-position: center;
   background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
   z-index: 9999;
   display: none;
   padding: 0 0 30px 30px ;
