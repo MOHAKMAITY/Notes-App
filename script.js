@@ -7,7 +7,11 @@ const noteTitle1 = document.querySelector(".createNewNote1 input")
 const noteContent1 = document.querySelector(".createNewNote1 textarea")
 const showCreate = document.querySelector(".showCreateNewNote");
 const create = document.querySelector(".createNewNotePage");
+const noNote = document.querySelector(".notes span")
 
+function clearNotes(){
+    notes.querySelectorAll(".note").forEach(n => n.remove());
+}
 
 
 function createNote(noteTitle, noteContent){
@@ -52,8 +56,15 @@ function createNote(noteTitle, noteContent){
 
 function createNotes(){
     let noteObj = JSON.parse(localStorage.getItem("NOTES"));
-    for(let i in noteObj){
-        createNote(i, noteObj[i]);
+
+    if(Object.keys(noteObj).length == 0){
+        noNote.style.display = "initial";
+    }
+    else{
+        noNote.style.display = "none";
+        for(let i in noteObj){
+            createNote(i, noteObj[i]);
+        }
     }
 }
 
@@ -62,6 +73,9 @@ let initialNotes = localStorage.getItem("NOTES");
 if(initialNotes){
     allNotes = JSON.parse(initialNotes);
     createNotes();
+}
+else{
+    noNote.style.display = "initial";
 }
 
 
@@ -77,7 +91,7 @@ add.addEventListener("click", ()=>{
     else{
         allNotes[title] = cont;
         localStorage.setItem("NOTES", JSON.stringify(allNotes));
-        document.querySelector(".notes").innerHTML = "";
+        clearNotes();
         createNotes();
         noteTitle.value = "";
         noteContent.value = "";
@@ -95,7 +109,7 @@ add1.addEventListener("click", ()=>{
     else{
         allNotes[title] = cont;
         localStorage.setItem("NOTES", JSON.stringify(allNotes));
-        document.querySelector(".notes").innerHTML = "";
+        clearNotes();
         createNotes();
         noteTitle1.value = "";
         noteContent1.value = "";
@@ -119,7 +133,7 @@ notes.addEventListener("click", (event)=>{
             document.querySelector("body").style.overflow = "hidden";
             delete allNotes[toEdit.children[0].textContent];
             localStorage.setItem("NOTES", JSON.stringify(allNotes));
-            document.querySelector(".notes").innerHTML = "";
+            clearNotes();
             createNotes();
         }
         else{
@@ -128,29 +142,21 @@ notes.addEventListener("click", (event)=>{
             noteContent.value = toEdit.children[1].textContent;
             delete allNotes[toEdit.children[0].textContent];
             localStorage.setItem("NOTES", JSON.stringify(allNotes));
-            document.querySelector(".notes").innerHTML = "";
+            clearNotes();
             createNotes();
         }
     }
 })
-
-
-
-
-
-
 
 notes.addEventListener("click", (event)=>{
     if(event.target.className === "delImg"){
         let toDel = event.target.parentElement.parentElement.parentElement.children[0].children[0].textContent;
         delete allNotes[toDel];
         localStorage.setItem("NOTES", JSON.stringify(allNotes));
-        document.querySelector(".notes").innerHTML = "";
+        clearNotes();
         createNotes();
     }
 })
-
-
 
 
 showCreate.addEventListener("click", ()=>{
