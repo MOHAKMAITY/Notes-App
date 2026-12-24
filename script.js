@@ -69,6 +69,7 @@ function createNotes(){
 }
 
 let allNotes = {};
+let originalNote = null;   // remembers the note being edited when on mobile
 let initialNotes = localStorage.getItem("NOTES");
 if(initialNotes){
     allNotes = JSON.parse(initialNotes);
@@ -116,6 +117,8 @@ add1.addEventListener("click", ()=>{
         create.style.display = "none";
         showCreate.style.display = "flex";
         document.body.style.overflow = "auto";
+        originalNote = null;              // edit is finished
+        add1.textContent = "Save Note";   // reset button text
     }
 
 })
@@ -127,12 +130,13 @@ notes.addEventListener("click", (event)=>{
             let toEdit = event.target.parentElement.parentElement.parentElement.children[0];
             noteTitle1.value = toEdit.children[0].textContent;
             noteContent1.value = toEdit.children[1].textContent;
+            originalNote = { title: noteTitle1.value, content: allNotes[noteTitle1.value] };   // back up the note
+            add1.textContent = "Update Note";   // change button text
             create.style.display = "flex";
             create.style.alignItems = "center";
             showCreate.style.display = "none";
             document.querySelector("body").style.overflow = "hidden";
             delete allNotes[toEdit.children[0].textContent];
-            localStorage.setItem("NOTES", JSON.stringify(allNotes));
             clearNotes();
             createNotes();
         }
@@ -167,6 +171,15 @@ showCreate.addEventListener("click", ()=>{
 })
 
 document.querySelector(".close img").addEventListener("click", ()=>{
+    // if an edit was cancelled, restore the note
+    if(originalNote){
+        allNotes[originalNote.title] = originalNote.content;
+        localStorage.setItem("NOTES", JSON.stringify(allNotes));
+        clearNotes();
+        createNotes();
+        originalNote = null;
+        add1.textContent = "Save Note";
+    }
     noteTitle1.value = "";
     noteContent1.value = "";
     create.style.display = "none";
