@@ -114,7 +114,7 @@ add1.addEventListener("click", ()=>{
         noteTitle1.value = "";
         noteContent1.value = "";
         create.style.display = "none";
-        showCreate.style.display = "initial";
+        showCreate.style.display = "flex";
         document.body.style.overflow = "auto";
     }
 
@@ -170,6 +170,6 @@ document.querySelector(".close img").addEventListener("click", ()=>{
     noteTitle1.value = "";
     noteContent1.value = "";
     create.style.display = "none";
-    showCreate.style.display = "initial";
+    showCreate.style.display = "flex";
     document.body.style.overflow = "auto";
 })
