@@ -14,7 +14,7 @@ body {
   min-height: 100dvh;
   padding: 1vw;
   color: salmon;
-  background-image: url("bg.avif");
+  background-image: url("bg.png");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
@@ -108,14 +108,19 @@ main {
   border-radius: 20px;
   margin-left: max(3vw, 30px);
   color: rgb(80, 80, 80);
-  box-shadow:
-    rgba(250, 128, 114, 0.8) 0px 8px 24px,
-    rgba(250, 128, 114, 0.8) 0px 16px 56px,
-    rgba(250, 128, 114, 0.8) 0px 24px 80px;
   font-family: "Handlee", cursive;
   font-weight: 400;
   font-style: normal;
   font-size: 20px;
+  background: rgba(250, 128, 114, 0.32);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  border: 1px solid rgba(255, 110, 100, 0.45);
+  box-shadow:
+    0 5px 12px rgba(255, 105, 90, 0.22),
+    0 15px 30px rgba(255, 105, 90, 0.20),
+    0 25px 45px rgba(180, 75, 65, 0.10),
+    inset 0 1px 2px rgba(255, 255, 255, 0.55);
 }
 .noteCont {
   width: calc(55vw - 50px);
@@ -189,6 +194,9 @@ main {
   font-weight: 400;
   font-style: normal;
   font-size: 20px;
+  background: rgba(250, 128, 114, 0.32);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
 .createNewNote textarea {
   min-height: 60vh;
@@ -204,24 +212,41 @@ main {
   font-weight: 400;
   font-style: normal;
   font-size: 20px;
+  background: rgba(250, 128, 114, 0.32);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
 .createNote {
-  height: 8vh;
-  width: 8vh;
+  padding: 10px;
   border-radius: 10px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 10px;
   transition: all 0.5s;
+  font-family: "Handlee", cursive;
+  font-weight: 900;
+  font-style: normal;
+  font-size: 20px;
+  color: rgb(80, 80, 80);
+  background: rgba(250, 128, 114, 0.32);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  border: 4px solid salmon;
+  box-shadow:
+    0 5px 12px rgba(255, 105, 90, 0.22),
+    0 15px 30px rgba(255, 105, 90, 0.20),
+    0 25px 45px rgba(180, 75, 65, 0.10),
+    inset 0 1px 2px rgba(255, 255, 255, 0.55);
 }
 .createNote:hover {
-  box-shadow:
-    rgba(250, 128, 114, 0.8) 6px 2px 16px 0px,
-    rgba(250, 128, 114, 0.8) -6px -2px 16px 0px;
+  filter: brightness(1.08);
+}
+.createNote:active {
+  filter: brightness(0.95);
 }
 .createNote img {
-  width: 6vh;
-  filter: invert(50%);
+  width: 20px;
+  filter: invert(30%);
 }
 
 
@@ -233,7 +258,7 @@ main {
   height: 100dvh;
   /* min-height: 100vh;
   min-height: 100dvh; */
-  background-image: url("bg.avif");
+  background-image: url("bg.png");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
@@ -292,7 +317,9 @@ main {
   font-family: "Handlee", cursive;
   font-weight: 400;
   font-style: normal;
-  font-size: 20px;
+  font-size: 20px;background: rgba(250, 128, 114, 0.32);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
 .createNewNote1 textarea {
   min-height: 60vh;
@@ -308,24 +335,46 @@ main {
   font-weight: 400;
   font-style: normal;
   font-size: 20px;
+  background: rgba(250, 128, 114, 0.32);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
 .createNote1 {
-  height: 8vh;
-  width: 8vh;
+  padding: 10px;
   border-radius: 10px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 10px;
   transition: all 0.5s;
+  font-family: "Handlee", cursive;
+  font-weight: 900;
+  font-style: normal;
+  font-size: 20px;
+  color: rgb(80, 80, 80);
+  background: rgba(250, 128, 114, 0.32);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  border: 4px solid salmon;
+  box-shadow:
+    0 5px 12px rgba(255, 105, 90, 0.22),
+    0 15px 30px rgba(255, 105, 90, 0.20),
+    0 25px 45px rgba(180, 75, 65, 0.10),
+    inset 0 1px 2px rgba(255, 255, 255, 0.55);
+    width: 160px;
+    justify-content: space-evenly;
 }
 .createNote1:hover {
-  box-shadow:
-    rgba(250, 128, 114, 0.8) 6px 2px 16px 0px,
-    rgba(250, 128, 114, 0.8) -6px -2px 16px 0px;
+  filter: brightness(1.08);
+}
+.createNote1:active {
+  filter: brightness(0.95);
 }
 .createNote1 img {
-  width: 6vh;
-  filter: invert(50%);
+  width: 20px;
+  filter: invert(30%);
+}
+.createNote1Cont{
+  width: 65vw;
 }
 footer{
   font-size: 3vw;
@@ -365,43 +414,52 @@ footer img{
     display: none;
   }
   .showCreateNewNote {
-    display: initial;
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    height: 8vh;
-    width: 8vh;
-    border-radius: 10px;
     display: flex;
+    gap: 10px;
+    position: relative;
+    padding: 10px;
+    top: 20px;
+    left: 65vw;
+    bottom: 30px;
+    width: 160px;
+    border-radius: 10px;
     align-items: center;
     justify-content: center;
     transition: all 0.5s;
+    font-family: "Handlee", cursive;
+    font-weight: 900;
+    font-style: normal;
+    font-size: 20px;
+    color: rgb(80, 80, 80);
+    background: rgba(250, 128, 114, 0.32);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    border: 4px solid salmon;
+    box-shadow:
+      0 5px 12px rgba(255, 105, 90, 0.22),
+      0 15px 30px rgba(255, 105, 90, 0.20),
+      0 25px 45px rgba(180, 75, 65, 0.10),
+      inset 0 1px 2px rgba(255, 255, 255, 0.55);
   }
   .showCreateNewNote:hover {
-    box-shadow:
-      rgba(250, 128, 114, 0.8) 6px 2px 16px 0px,
-      rgba(250, 128, 114, 0.8) -6px -2px 16px 0px;
+    filter: brightness(1.08);
+  }
+  .showCreateNewNote:active {
+    filter: brightness(0.95);
   }
   .showCreateNewNote img {
-    width: 6vh;
-    filter: invert(50%);
+    width: 6vw;
+    width: 20px;
+    filter: invert(30%);
   }
-  /* .createNewNotePage{
-    display: flex;
-    align-items: center;
-  } */
 }
 
-@media screen and (max-width: 720px) {
-  .showCreateNewNote {
-    position: relative;
-    top: 20px;
-    left: 80vw;
-  }
-}
 @media screen and (max-width: 520px) {
   h1{
     font-size: 50px;
+  }
+  .showCreateNewNote{
+    left: 60vw;
   }
   .createNewNote1{
     display: flex;
@@ -416,5 +474,20 @@ footer img{
   }
   .createNote1{
     align-self: flex-start;
+  }
+}
+@media screen and (max-width: 450px) {
+  .showCreateNewNote{
+    left: 50vw;
+  }
+}
+@media screen and (max-width: 340px) {
+  .showCreateNewNote{
+    left: 45vw;
+  }
+}
+@media screen and (max-width: 315px) {
+  .showCreateNewNote{
+    left: 40vw;
   }
 }
