@@ -22,6 +22,14 @@ A simple, responsive Notes App built using HTML, CSS, and Vanilla JavaScript. It
 - **JavaScript** – Functionality and DOM manipulation
 - **Local Storage API** – Persistent data storage
 
+## 📸 Screenshots
+
+### Desktop View
+![Desktop Screenshot](screenshots/desktop.png)
+
+### Mobile View
+![Mobile Screenshot](screenshots/mobile.png)
+
 ## 💻 Run Locally
 
 1. Clone this repository:
